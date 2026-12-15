@@ -37,12 +37,21 @@ export default function Nav() {
     }
 
     function closeOnLink(e) {
-        if (e.target.closest('a')) setOpen(false);
+        const a = e.target.closest('a');
+        if (!a) return;
+        // Unlock scrolling before the browser jumps to the in-page anchor.
+        document.body.style.overflow = '';
+        setOpen(false);
+        const href = a.getAttribute('href') || '';
+        if (href.length > 1 && href.charAt(0) === '#' && window.location.hash === href) {
+            const target = document.getElementById(href.slice(1));
+            if (target) target.scrollIntoView();
+        }
     }
 
     const light = theme === 'light';
     return (
-        <header className="nav">
+        <header className="nav" data-menu-open={open ? 'true' : 'false'}>
             <div className="nav-inner">
                 <a className="brand" href="#">The_DeySpace</a>
                 <button
@@ -51,9 +60,13 @@ export default function Nav() {
                     type="button"
                     aria-expanded={open ? 'true' : 'false'}
                     aria-controls="nav-panel"
+                    aria-label={open ? 'Close menu' : 'Open menu'}
                     onClick={() => setOpen((o) => !o)}
-                >Menu</button>
+                >
+                    <span className="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+                </button>
                 <div className="nav-panel" id="nav-panel" data-open={open ? 'true' : 'false'} onClick={closeOnLink}>
+                    <p className="nav-menu-label" aria-hidden="true">Navigate</p>
                     <nav className="nav-links" aria-label="Primary">
                         <a href="#about">About</a>
                         <a href="#what-i-do">What I do</a>

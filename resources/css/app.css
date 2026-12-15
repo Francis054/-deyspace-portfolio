@@ -68,6 +68,7 @@ h2 { font-size: clamp(32px, 4vw, 52px); }
 .pill { background: #00d95f; color: var(--ink); border-color: transparent; padding: 0 16px; font-weight: 650; display: inline-flex; align-items: center; white-space: nowrap; }
 .pill:hover { color: var(--ink); background: #00ff41; }
 .menu-btn { display: none; }
+.nav-menu-label { display: none; }
 .nav-panel { display: contents; }
 
 .wrap { width: min(1240px, calc(100% - 80px)); margin-inline: auto; }
@@ -290,13 +291,35 @@ footer.site a:hover { color: #00d95f; }
 .post-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 
 @media (max-width: 1100px) {
-  .menu-btn { display: inline-flex; align-items: center; justify-content: center; margin-left: auto; }
-  /* absolute (relative to .nav) so the panel still fills the screen where the
-     header's backdrop-filter makes it the containing block for fixed elements */
-  .nav-panel { display: none; position: absolute; top: 100%; left: 0; right: 0; height: calc(100vh - var(--header)); height: calc(100dvh - var(--header)); background: var(--bg); padding: 24px; overflow: auto; z-index: 25; }
-  .nav-panel[data-open="true"] { display: block; }
-  .nav-links { flex-direction: column; margin: 0; }
-  .nav-links a { font-size: 1.25rem; }
+  /* Toggle sits at the far right, after the theme button, like the reference. */
+  .menu-btn { display: inline-flex; align-items: center; justify-content: center; margin-left: 0; order: 10; position: relative; z-index: 3; border-color: transparent; }
+  #theme-toggle { margin-left: auto; }
+  /* Full-screen overlay that slides in from the right and covers the header bar,
+     leaving only the toggle (drawn as an X) visible. absolute (relative to .nav)
+     so it still fills the screen where the header's backdrop-filter makes it the
+     containing block for fixed elements. */
+  .nav-panel {
+    display: block; position: absolute; top: 0; left: 0; right: 0;
+    height: 100vh; height: 100dvh;
+    background: var(--bg); padding: 96px 24px 40px; overflow: auto; z-index: 2;
+    opacity: 0; visibility: hidden; translate: 100% 0; pointer-events: none;
+    transition: translate 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.5s;
+  }
+  .nav-panel[data-open="true"] { opacity: 1; visibility: visible; translate: 0 0; pointer-events: auto; transition-delay: 0s; }
+  .nav[data-menu-open="true"] { background: var(--bg); }
+  .nav-menu-label {
+    display: block; margin: 0 0 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green);
+  }
+  .nav-links { flex-direction: column; margin: 0; gap: 12px; }
+  .nav-links a { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); min-height: 48px; }
+  .nav-links a:hover, .nav-links a:focus-visible { color: var(--green); }
+  /* Three-bar toggle that morphs into an X while the menu is open. */
+  .menu-bars { display: flex; flex-direction: column; justify-content: space-between; width: 24px; height: 18px; }
+  .menu-bars span { display: block; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.15s ease, opacity 0.15s ease; }
+  .menu-btn[aria-expanded="true"] .menu-bars span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] .menu-bars span:nth-child(2) { opacity: 0; }
+  .menu-btn[aria-expanded="true"] .menu-bars span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
   .split, .section-head, footer.site .cols, .cards { grid-template-columns: 1fr; }
   .c-profile, .c-focus, .c-look, .c-train, .c-skills { grid-column: span 6; }
 }
@@ -305,12 +328,6 @@ footer.site a:hover { color: #00d95f; }
   .nav-inner > .pill { display: none; }
   .nav { padding: 0 20px; }
   .nav-inner { gap: 8px; }
-  .nav-panel[data-open="true"] a.menu-cta {
-    display: inline-flex; align-items: center; margin-top: 20px;
-    min-height: 44px; padding: 0 18px; border-radius: 999px;
-    background: #00d95f; color: #050705; font-weight: 650;
-  }
-  .nav-panel[data-open="true"] .menu-cta:hover { color: #050705; }
 }
 @media (max-width: 799px) {
   .section { padding: 84px 0; }
@@ -496,4 +513,24 @@ footer.site a:hover { color: #00d95f; }
 }
 @media (prefers-reduced-motion: reduce) {
   .wid-status.wip i { animation: none; }
+}
+
+/* Mobile/tablet menu overlay (<=1100px): full-width call to action at the bottom,
+   separated by a divider, like the reference pattern. */
+@media (max-width: 1100px) {
+  .nav-panel a.menu-cta {
+    display: flex; align-items: center; justify-content: center; position: relative;
+    margin-top: 44px; padding: 20px 18px; min-height: 60px;
+    border-top: 0; border-radius: 16px;
+    background: #00d95f; color: #050705; font-size: 1rem; font-weight: 700; letter-spacing: 0;
+    box-shadow: 0 10px 30px rgba(0, 217, 95, 0.18);
+  }
+  .nav-panel a.menu-cta::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -28px;
+    border-top: 1px solid var(--border);
+  }
+  .nav-panel a.menu-cta:hover, .nav-panel a.menu-cta:focus-visible { color: #050705; background: #00ff41; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-panel, .menu-bars span { transition: none; }
 }
