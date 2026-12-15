@@ -33,3 +33,4 @@ description: Use when building, testing, visually checking or packaging the port
    unzip -t deyspace-laravel-YYYYMMDD.zip
    ```
 8. Confirm the zip contains no `.env`, no SQLite file and no secrets.
+9. Security checks (see the `secure-coding-owasp` skill): `composer audit` and `npm audit` report no vulnerabilities; a secret scan (for example `gitleaks git .`) finds no leaks; `curl -sI` on `/` shows the security headers and CSP; the browser console shows no CSP violations. Production `.env` uses `APP_ENV=production`, `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true` and `DB_SSLMODE=require`.

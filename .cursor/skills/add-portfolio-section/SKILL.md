@@ -32,4 +32,5 @@ Only add a section when Francis asks for it, and only with content he supplied.
 4. If it should appear in navigation, add only an in-page anchor such as `<a href="#name">Name</a>` in `Nav.jsx` or `Footer.jsx`. Never link to another internal page.
 5. If the section lists projects, labs or certifications, render them through `Showcase` and put the data in the data modules / database (see the update-content-data skill).
 6. Never invent Hack The Box or lab entries.
-7. Verify: `npm run build`, screenshot at 390, 768 and 1440px, and check that every `a[href]` on `/` is `#...` or `http(s)://...`.
+7. Security: no `dangerouslySetInnerHTML`/`innerHTML`; links from data go through `localHref()` or an `/^https?:/` filter so `javascript:` URLs never render; new-tab links use `rel="noopener noreferrer"`. New external fonts, images or scripts must be allowed in `SecurityHeaders::CSP` (no `'unsafe-inline'`).
+8. Verify: `npm run build`, screenshot at 390, 768 and 1440px, and check that every `a[href]` on `/` is `#...` or `http(s)://...`.

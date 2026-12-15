@@ -32,4 +32,5 @@ The router mirrors rent_for_me: `route.jsx` merges per-area arrays from `resourc
    ```
 5. Laravel: `routes/web.php` already has the catch-all `Route::get('{any}', [AppController::class, 'index'])->where('any', '^(?!api(?:/|$)|up$).*')`. Do not add per-page Laravel routes, and keep `api/*` excluded.
 6. Links: if the new page is reachable from the home page, stop. The home page must not link to any other internal page. Only `#anchors` and external http(s) links are allowed there.
-7. Verify: `npm run build`, `php artisan serve`, open the path directly and an unknown path (should show the 404 page). Run `php artisan test`.
+7. Security: render data as JSX text, never with `dangerouslySetInnerHTML`, and pass data links through `utils/links.js`. If the page loads anything from a new external origin, add it to `SecurityHeaders::CSP` in `app/Http/Middleware/SecurityHeaders.php`, and check the browser console for CSP violations.
+8. Verify: `npm run build`, `php artisan serve`, open the path directly and an unknown path (should show the 404 page). Run `php artisan test`.

@@ -49,7 +49,7 @@ The structure follows the rent_for_me repo (Laravel + Vue SPA), rewritten with R
 
 - GET `/api/v1/projects`, `/api/v1/certifications`, `/api/v1/labs`: `{ data: { style, top, capsLabel, items } }` through API Resources.
 - GET `/api/v1/services`: `{ data: [ { number, chip, title, description, meta, variant, rain } ] }`.
-- POST `/api/v1/contact`: `email` and `message` (min 8) required, `name` optional (the form has no name field), `website` is the honeypot and must be empty. Stores in `contact_messages`, returns 201, `throttle:5,1`, sends no email.
+- POST `/api/v1/contact` (validated by `App\Http\Requests\StoreContactMessageRequest`, which logs failures without the submitted values): `email` and `message` (min 8) required, `name` optional (the form has no name field), `website` is the honeypot and must be empty. Stores in `contact_messages`, returns 201, `throttle:5,1`, sends no email.
 
 ## Run and build
 
@@ -95,6 +95,20 @@ Do not add the Supabase JS SDK or any real keys.
 4. Follow `.editorconfig`: UTF-8, LF line endings, 4-space indentation, final newline, trimmed trailing whitespace, 2-space indentation for YAML.
 5. Never ask for or commit tokens, passwords or keys.
 
+## Security (OWASP Secure Coding Practices)
+
+Every change must follow these rules. The full checklist and review steps are in the `secure-coding-owasp` skill.
+
+1. Validate all input on the server with a FormRequest (`app/Http/Requests/`) or `$request->validate()`, with types and `max:` lengths. Write only `validated()` data, and keep the contact honeypot.
+2. Models use `$fillable`; never `$guarded = []`. Server-set fields (such as `ip_address`) are not taken from input.
+3. Every write route has a `throttle` middleware. Return API data through Resources; never expose `contact_messages` publicly.
+4. No `dangerouslySetInnerHTML`, `innerHTML` or `eval` in React. Links from data go through `utils/links.js` (http(s) and `#` only); new-tab links use `rel="noopener noreferrer"`.
+5. `app/Http/Middleware/SecurityHeaders.php` sets the CSP and other security headers on every response. Add new external origins to `SecurityHeaders::CSP` on purpose; never add `'unsafe-inline'` or `'unsafe-eval'`.
+6. CORS (`config/cors.php`) allows only `CORS_ALLOWED_ORIGINS` (default `APP_URL`), without credentials.
+7. Production runs with `APP_ENV=production`, `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true` and `DB_SSLMODE=require`. Errors never show stack traces; logs never contain secrets or message bodies.
+8. Use Eloquent or the query builder with bindings; no SQL built from request data.
+9. Run `composer audit` and `npm audit` after dependency changes, and add tests for security behaviour (`tests/Feature/SecurityHeadersTest.php`, `tests/Feature/Api/ContactSecurityTest.php`).
+
 ## Skills
 
 Step-by-step guides live in `.cursor/skills/`:
@@ -103,3 +117,4 @@ Step-by-step guides live in `.cursor/skills/`:
 - `update-content-data`: edit projects, labs, certifications and services content.
 - `add-api-resource`: add a read-only API endpoint with a Resource.
 - `build-and-release`: build, test, check responsive layouts and package the zip.
+- `secure-coding-owasp`: OWASP Secure Coding Practices checklist for every change, and how to run a security review.

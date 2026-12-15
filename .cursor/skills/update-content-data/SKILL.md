@@ -25,4 +25,5 @@ Content lives in two places that must stay in sync:
    ```
 5. Reseed: `php artisan migrate:fresh --seed` (local only; never `--force` fresh on production).
 6. Link rules: internal page links in `link.href`/`links` are intentionally not rendered on the home page. Keep them in the data only if they were already there; do not add new ones expecting them to show.
-7. Verify: `npm run build`, reload `/`, check `/api/v1/projects`, `/api/v1/certifications`, `/api/v1/labs`, `/api/v1/services`, and run `php artisan test`.
+7. Security: `href` values must be `https://...` or `#anchor` (never `javascript:` or `data:`), and content is plain text (no HTML markup, which React shows as text). Never put secrets, private emails or client-confidential details in the data files; they are public.
+8. Verify: `npm run build`, reload `/`, check `/api/v1/projects`, `/api/v1/certifications`, `/api/v1/labs`, `/api/v1/services`, and run `php artisan test`.

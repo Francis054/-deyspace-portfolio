@@ -33,7 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // Not used by the portfolio; keeps the signed storage/{path} GET/PUT routes off.
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],
