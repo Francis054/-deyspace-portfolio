@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I approach a security test · Francis Dey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <a class="brand" href="../index.html">The_DeySpace</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#blog">Blog</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme">☀</button>
+  </header>
+  <article class="post" id="main">
+    <p><a href="../index.html#blog">← Back to blog</a></p>
+    <p class="label" style="margin-top:24px">Method · Learner's notes</p>
+    <h1>How I approach a security test</h1>
+    <p class="dek">How I plan, test and write up authorised lab and practice work: scope, recon, testing, reporting and retesting.</p>
+    <p class="k" style="margin-top:16px">Francis Dey · 14 Dec 2026 · 4 min read</p>
+    <p>This is how I approach authorised security work: the lab exercises and practice targets I have worked on since I started the Maxim Nyansa Cybersecurity Bootcamp in October 2026. I am a learner, so read it as a method I am practising, not a record of client engagements. It has five steps, and the order matters.</p>
+    <div class="note">
+      <p class="label">Illustrative write-up</p>
+      <p>Nothing in this post describes a real client, engagement or result. Where numbers appear, they are labelled as illustrative.</p>
+    </div>
+    <section class="step">
+      <p class="label">Step 01</p>
+      <h2>Scope and authorisation come first</h2>
+      <p>Before I run a single command I want three things in writing: what I am allowed to test, what is out of bounds, and who said so. In the bootcamp that means a scope sheet and rules of engagement for the lab environment. On my own practice targets it means only using machines I control or deliberately vulnerable training apps such as OWASP WebGoat. If I cannot point to the sentence that makes a target in scope, I do not touch it.</p>
+      <p>The output of this step is a scope sheet and an asset list. Everything that follows is measured against it.</p>
+    </section>
+    <section class="step">
+      <p class="label">Step 02</p>
+      <h2>Recon, inside the lines</h2>
+      <p>Recon is where I learn what is actually there. I start passive, with OSINT, WHOIS and DNS, and only then move to active discovery with Nmap against hosts that are in scope. I keep notes as I go: which hosts answered, which services and versions are running, which ports surprised me.</p>
+      <p>The goal is not a long list. It is a map I can test from, and a record that I stayed inside the agreed scope.</p>
+    </section>
+    <section class="step">
+      <p class="label">Step 03</p>
+      <h2>Test, then prove it</h2>
+      <p>Scanners such as Nessus and OpenVAS are good at covering ground quickly, but they are noisy. I treat every result as a lead, not a finding. Then I check by hand, often with Burp Suite on web targets, until I can show the issue is real and reachable.</p>
+      <p>If I cannot reproduce it and capture evidence, it does not go in the report. This is the habit I most want to build, because it separates a useful report from a pile of scanner output.</p>
+    </section>
+    <section class="step">
+      <p class="label">Step 04</p>
+      <h2>Write the report for the person who has to fix it</h2>
+      <p>Each finding gets a CVSS v3.1 rating and, where it helps, a mapping to MITRE ATT&amp;CK. I use NIST SP 800-115 as a guide for the structure. Every finding says what I did, the evidence, why it matters and a fix sized for the team receiving it.</p>
+      <p>I also write an executive summary in plain language, because the people who decide what to fund are rarely the people who read the technical detail.</p>
+    </section>
+    <section class="step">
+      <p class="label">Step 05</p>
+      <h2>Retest and close the loop</h2>
+      <p>A report is not the end. Once fixes are made I plan a retest: re-run the same checks and compare the results, to confirm each fix worked and did not break something else. That comparison is the clearest way to show that risk actually went down.</p>
+    </section>
+    <div class="risk">
+      <div class="risk-top">
+        <p class="label">Risk score · illustrative only</p>
+        <p class="k">Made-up numbers</p>
+      </div>
+      <div class="risk-fig">
+        <div><strong style="color:#ff2e4d">9.8</strong><span>Initial test</span></div>
+        <div><strong>6.4</strong><span>After first fixes</span></div>
+        <div><strong style="color:#00ff41">2.1</strong><span>After retest</span></div>
+      </div>
+      <p>Illustrative only. These scores are not from a real engagement; they show what a successful retest should look like.</p>
+    </div>
+    <section class="step">
+      <h2>Where I am with this</h2>
+      <p>I am still learning, and I expect this process to change as I do more authorised work and get feedback. If you work in security and see a step I am missing, I would like to hear it.</p>
+    </section>
+    <div class="post-actions">
+      <a class="btn btn-dark" href="../index.html#work">See my work →</a>
+      <a class="btn btn-line" href="../index.html#contact">Contact me</a>
+    </div>
+  </article>
+  <script src="../js/site.js"></script>
+</body>
+</html>
